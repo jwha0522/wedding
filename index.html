@@ -61,7 +61,7 @@ b,strong,h1,h2,h3,h4,.title,.family b,.cal-grid .day-on,.seg input:checked+span{
 .btn,.acc-btn,.copy-btn,.seg span{line-height:1!important;padding-top:2px!important}
 @supports (text-box:trim-both cap alphabetic){.btn,.acc-btn,.copy-btn,.seg span{text-box:trim-both cap alphabetic;padding-top:0!important}}
 /* 계좌 버튼, 참석 의사 버튼: 글자를 조금 더 아래로 */
-.acc-btn,.rsvp-open{text-box:none!important;padding-top:6px!important;padding-bottom:0!important}
+.acc-btn{text-box:none!important;padding-top:6px!important;padding-bottom:0!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -259,21 +259,11 @@ b,strong,h1,h2,h3,h4,.title,.family b,.cal-grid .day-on,.seg input:checked+span{
 .copy-btn{flex:none;height:28px;padding:0 11px;font-size:12px!important;display:inline-flex;align-items:center;line-height:1;border-radius:999px;border:1px solid rgba(37,19,3,.45);font-size:13px;transition:all .2s}
 .copy-btn:hover,.copy-btn:active,.copy-btn.done{background:var(--wine);color:#1f2a1f;border-color:var(--wine)}
 </style>
-<section class="fade" id="account">
+<section class="fade" id="account" style="padding-bottom:144px">
   <span class="eyebrow">ACCOUNT</span>
   <h2 class="title">마음 전하실 곳</h2>
   <p class="sub">참석이 어려우신 분들을 위해 계좌번호를 안내드립니다</p>
   <div class="acc" id="accList"></div>
-</section>
-
-<div class="divider" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></div>
-
-<!-- 9. RSVP -->
-<section class="fade center" id="rsvp" style="padding-bottom:144px">
-  <span class="eyebrow">R.S.V.P.</span>
-  <h2 class="title">참석 의사 전달</h2>
-  <p class="sub">축하의 마음으로 참석해주시는 분들을 위해<br>귀한 걸음 준비할 수 있도록 알려주세요</p>
-  <div style="margin-top:28px"><button class="btn btn-lime rsvp-open" data-open="rsvpModal" style="min-height:36px;padding:0 18px">참석 의사 전달하기</button></div>
 </section>
 
 <!-- BGM -->
@@ -364,40 +354,6 @@ textarea.field{resize:none;min-height:96px;line-height:1.6}
 </style>
 
 <div class="overlay" id="overlay"></div>
-
-<div class="sheet" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsTitle">
-  <div class="grab"></div>
-  <button class="x" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h3 id="rsTitle">참석 의사 전달</h3>
-  <p class="sub" style="margin:0 0 6px;font-size:13px">2027년 5월 22일 토요일 오후 1시 20분</p>
-  <div class="deco"><i></i><i></i><i></i></div>
-  <form class="rf" id="rsvpForm" novalidate>
-    <div data-f="side">
-      <label class="lb">구분 <sup>*</sup></label>
-      <div class="seg">
-        <label><input type="radio" name="side" value="groom"><span>신랑측</span></label>
-        <label><input type="radio" name="side" value="bride"><span>신부측</span></label>
-      </div>
-      <p class="err">신랑측 또는 신부측을 선택해 주세요</p>
-    </div>
-    <div data-f="name">
-      <label class="lb" for="rsName">성함 <sup>*</sup></label>
-      <input class="field" id="rsName" name="name" maxlength="20" placeholder="성함을 입력해 주세요" autocomplete="name">
-      <div class="radio-row" style="margin-top:10px">
-        <label class="radio"><input type="radio" name="attendance" value="attend">참석</label>
-        <label class="radio"><input type="radio" name="attendance" value="absent">불참석</label>
-      </div>
-      <p class="err">성함과 참석 여부를 알려주세요</p>
-    </div>
-    <button class="btn btn-lime" type="submit" id="rsSubmit" style="width:100%">참석 의사 전달하기</button>
-  </form>
-  <div class="done-box">
-    <div class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <p style="font-family:var(--serif);font-size:18px">소중한 답변 감사합니다</p>
-    <p class="sub" style="font-size:13px">전해주신 마음 잘 받았습니다</p>
-    <button class="btn btn-line" data-close style="margin-top:22px">닫기</button>
-  </div>
-</div>
 
 <style>
 .lbx{position:fixed;inset:0;z-index:70;background:rgba(10,8,6,.96);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -640,38 +596,6 @@ const firstTouch = () => {
 ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, firstTouch, true));
 if (!bgmOff) bgmPlay();   // 자동재생이 허용되는 환경이면 바로 재생
 document.addEventListener('visibilitychange', () => { if (document.hidden && !bgm.paused) { bgm.pause(); bgm.dataset.resume = '1'; } else if (!document.hidden && bgm.dataset.resume) { delete bgm.dataset.resume; bgmPlay(); } });
-
-/* ================= RSVP ================= */
-const rf = $('#rsvpForm');
-const val = n => rf.querySelector(`[name="${n}"]:checked`)?.value || '';
-rf.addEventListener('input', e => { const f = e.target.closest('[data-f]'); if (f?.classList.contains('bad')) validate(f.dataset.f); });
-rf.addEventListener('change', e => { const f = e.target.closest('[data-f]'); if (f?.classList.contains('bad')) validate(f.dataset.f); });
-function setState(f, ok) { const el = rf.querySelector(`[data-f="${f}"]`); el.classList.toggle('bad', !ok); el.classList.toggle('ok', ok); return ok; }
-function validate(f) {
-  switch (f) {
-    case 'side': return setState('side', !!val('side'));
-    case 'name': return setState('name', $('#rsName').value.trim().length > 0 && !!val('attendance'));
-  }
-  return true;
-}
-rf.addEventListener('submit', async e => {
-  e.preventDefault();
-  const ok = ['side', 'name'].map(validate).every(Boolean);
-  if (!ok) { rf.querySelector('.bad')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-  const row = {
-    side: val('side'),
-    name: $('#rsName').value.trim(),
-    attendance: val('attendance'),
-  };
-  const btn = $('#rsSubmit'); btn.disabled = true; btn.textContent = '전송 중…';
-  try {
-    if (sb) { const { error } = await sb.from('rsvp_submissions').insert(row); if (error) throw error; }
-    else { const l = store.get('rsvp_local', []); l.push({ ...row, created_at: new Date().toISOString() }); store.set('rsvp_local', l); }
-    store.set('rsvpDone', true);
-    $('#rsvpModal').classList.add('sent');
-  } catch (err) { console.error(err); toast('전송에 실패했어요. 잠시 후 다시 시도해 주세요'); }
-  finally { btn.disabled = false; btn.textContent = '참석 의사 전달하기'; }
-});
 
 }
 </script>
