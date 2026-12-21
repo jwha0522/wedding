@@ -395,7 +395,9 @@ const CONFIG = {
 };
 
 // 갤러리 사진: 화면엔 앞의 4장만 보이고, 나머지는 +more를 눌러 크게 볼 때 넘겨볼 수 있어요
-const GALLERY = Array.from({ length: 18 }, (_, i) => `images/g${String(i + 1).padStart(2, '0')}.jpg`);
+// 보여줄 순서 (images/gNN.jpg 번호)
+const GALLERY_ORDER = [1, 2, 15, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18];
+const GALLERY = GALLERY_ORDER.map(n => `images/g${String(n).padStart(2, '0')}.jpg`);
 
 // 폴라로이드 4장 (가로 사진 비율 약 3:2, caption은 아래 흰 여백 글, 비워도 됩니다)
 const POLAROIDS = [
