@@ -13,7 +13,7 @@
 2. 초대 문구: "the beginning of forever" 제목 + 세 문단 + 양가 부모님·신랑신부 이름
 3. 폴라로이드 4장 (2×2, 기울이지 않음) — `images/polaroid-frame.png` 틀 + `images/polaroid1~4.jpg` (필름 효과 적용됨)
 4. 달력 (22일 진한 초록 동그라미) + 카운트다운 DAYS/HOURS/MINS (초 없음, 연회색 세로로 긴 숫자) + "결혼식이 N일 남았습니다"
-5. 사진 3열 그리드 (`images/g01~g18.jpg`, 6번째 칸에 +more, 누르면 크게 보며 넘기기)
+5. 사진 3열 그리드 (`images/p02~p17.jpg, 순서는 GALLERY_ORDER`, 6번째 칸에 +more, 누르면 크게 보며 넘기기)
 6. 종이 메모 (`images/note-paper.webp`) 위에 venue / date / information
 7. 계좌번호 아코디언 (신랑측·신부측) — 은행·계좌번호는 아직 자리표시
 8. 참석 의사 (버튼 → 바텀시트: 구분, 성함, 참석/불참석만)
