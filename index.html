@@ -141,8 +141,8 @@ b,strong,h1,h2,h3,h4,.title,.family b,.cal-grid .day-on,.seg input:checked+span{
 <!-- 3. POLAROID -->
 <style>
 .pola-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
-.pola{position:relative;display:block;aspect-ratio:349/276;padding:0;filter:drop-shadow(0 6px 12px rgba(0,0,0,.10));transition:transform .3s var(--ease)}
-.pola .pic{position:absolute;left:4.58%;top:7.97%;width:91.12%;height:73.19%;background:#000;overflow:hidden}
+.pola{position:relative;display:block;aspect-ratio:738/621;padding:0;filter:drop-shadow(0 6px 12px rgba(0,0,0,.10));transition:transform .3s var(--ease)}
+.pola .pic{position:absolute;left:4.065%;top:5.797%;width:92.141%;height:72.464%;background:#000;overflow:hidden}
 .pola .pic img{width:100%;height:100%;object-fit:cover}
 .pola .frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pola .cap{position:absolute;left:0;right:0;bottom:3%;height:16%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:12px;color:#555;white-space:nowrap;overflow:hidden}
@@ -503,7 +503,7 @@ $('#galGrid').addEventListener('click', e => { const b = e.target.closest('[data
 $('#polaGrid').innerHTML = POLAROIDS.map((p, i) => `
   <div class="pola">
     <span class="pic"><img src="${esc(p.src)}" alt="" loading="lazy" onerror="this.remove()"></span>
-    <img class="frame" src="images/polaroid-frame.png" alt="">
+    <img class="frame" src="images/polaroid-frame-w.png" alt="">
     <span class="cap">${esc(p.caption)}</span></div>`).join('');
 
 /* ================= 사진 크게 보기 ================= */
