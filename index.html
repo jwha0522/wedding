@@ -36,7 +36,7 @@ a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 [hidden]{display:none!important}
 .wrap{position:relative;max-width:480px;margin:0 auto;min-height:100vh;background-color:var(--bg);
-  background-image:url(images/sketch.jpg);background-size:300px auto;background-blend-mode:multiply;
+  background-image:url(images/sketch2.jpg);background-size:400px auto;background-blend-mode:multiply;
   box-shadow:0 0 50px rgba(0,0,0,.12);overflow:hidden}
 section{padding:72px 28px}
 #invite{padding-top:104px;padding-bottom:52px}
@@ -159,12 +159,12 @@ b,strong,h1,h2,h3,h4,.title,.family b,.cal-grid .day-on,.seg input:checked+span{
 .date-big{font-family:var(--serif);text-align:center;font-size:17px;margin-top:6px}
 .date-big small{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-dim);margin-top:4px}
 .cal{margin:0 auto;max-width:340px;padding:22px 18px}
-.cal-head{text-align:center;font-family:var(--serif);font-size:15px;margin-bottom:14px;color:var(--lime)}
-.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px;text-align:center;font-size:14px}
+.cal-head{text-align:center;font-family:'Special Elite','Courier Prime',monospace;font-size:16px;margin-bottom:14px;color:var(--lime)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px;text-align:center;font-size:15px;font-family:'Special Elite','Courier Prime','Gowun Dodum',monospace}
 .cal-grid .dow{font-size:12px;color:var(--ink-dim);padding-bottom:6px}
 .cal-grid .sun{color:#c9524a}
 .cal-grid span{height:36px;display:grid;place-items:center}
-.cal-grid .day-on{position:relative;color:#1f2a1f;font-weight:700}
+.cal-grid .day-on{position:relative;color:#1f2a1f;font-family:'Special Elite','Courier Prime',monospace;font-weight:400}
 .cal-grid .day-on::before{content:"";position:absolute;width:34px;height:34px;transform:translateY(-1px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%2361e76c'%3E%3Ccircle cx='20.0' cy='9.8' r='8.6'/%3E%3Ccircle cx='29.7' cy='16.8' r='8.6'/%3E%3Ccircle cx='26.0' cy='28.3' r='8.6'/%3E%3Ccircle cx='14.0' cy='28.3' r='8.6'/%3E%3Ccircle cx='10.3' cy='16.8' r='8.6'/%3E%3Ccircle cx='20' cy='20' r='9'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;z-index:-1}
 .cal-grid .day-on{z-index:0}
 .cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:280px;margin:38px auto 0}
@@ -295,7 +295,7 @@ textarea.field{resize:none;min-height:96px;line-height:1.6}
 .overlay{position:fixed;inset:0;z-index:50;background:rgba(15,16,10,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
 .overlay.show{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:50%;bottom:0;z-index:51;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;transform:translate(-50%,100%);
-  transition:transform .42s var(--ease);background:var(--bg);background-image:url(images/sketch.jpg);background-size:300px auto;background-blend-mode:multiply;
+  transition:transform .42s var(--ease);background:var(--bg);background-image:url(images/sketch2.jpg);background-size:400px auto;background-blend-mode:multiply;
   border-radius:24px 24px 0 0;padding:14px 24px calc(28px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.15)}
 .sheet{visibility:hidden;transition:transform .42s var(--ease),visibility 0s .42s}
 .sheet.show{transform:translate(-50%,0);visibility:visible;transition:transform .42s var(--ease)}
@@ -407,7 +407,7 @@ const GALLERY = GALLERY_ORDER.map(n => `images/q${String(n).padStart(2, '0')}.jp
 
 // 폴라로이드 4장 (가로 사진 비율 약 3:2, caption은 아래 흰 여백 글, 비워도 됩니다)
 const POLAROIDS = [
-  { src: 'images/polaroid1b.jpg', caption: '' },
+  { src: 'images/polaroid1c.jpg', caption: '' },
   { src: 'images/polaroid2.jpg', caption: '' },
   { src: 'images/polaroid3.jpg', caption: '' },
   { src: 'images/polaroid4b.jpg', caption: '' },
