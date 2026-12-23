@@ -15,16 +15,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Gowun+Dodum&family=Special+Elite&family=Antonio:wght@400;700&family=Pinyon+Script&family=Nanum+Gothic+Coding:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Gowun+Dodum&family=Special+Elite&family=Antonio:wght@400;700&family=Pinyon+Script&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'GF Typing';font-weight:400;font-display:swap;src:local('GF 타이핑 Regular'),local('GFTyping-Regular'),url(fonts/GFTyping-Regular.woff2) format('woff2'),url(fonts/GFTyping-Regular.otf) format('opentype')}
 @font-face{font-family:'GF Typing';font-weight:700;font-display:swap;src:local('GF 타이핑 Bold'),local('GFTyping-Bold'),url(fonts/GFTyping-Bold.woff2) format('woff2'),url(fonts/GFTyping-Bold.otf) format('opentype')}
 :root{
   --bg:#f8f5eb; --bg-deep:#eeeae0; --bg-soft:#e8e4d9;
   --lime:#251303; --lime-dim:rgba(37,19,3,.12);
-  --pink:#251303; --wine:#6b1d2a; --ink:#303030; --ink-dim:rgba(48,48,48,.68);
+  --pink:#251303; --wine:#a3273b; --ink:#303030; --ink-dim:rgba(48,48,48,.68);
   --card:#fff; --card-ink:#303030;
-  --serif:'GF Typing','Courier Prime','Gowun Dodum',sans-serif; --sans:'GF Typing','Courier Prime','Gowun Dodum',sans-serif;
+  --serif:'GF Typing','Courier Prime','Nanum Gothic Coding',monospace; --sans:'GF Typing','Courier Prime','Nanum Gothic Coding',monospace;
   --ease:cubic-bezier(.22,.8,.3,1);
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -51,7 +51,7 @@ section{padding:72px 28px}
   font-weight:500;font-size:13px;transition:transform .15s,background .2s,color .2s,box-shadow .2s}
 .btn:active{transform:scale(.97)}
 .btn-lime{background:var(--wine);color:#1f2a1f}
-.btn-lime:hover{background:#8c3341;box-shadow:0 6px 20px rgba(107,29,42,.35)}
+.btn-lime:hover{background:#bd4157;box-shadow:0 6px 20px rgba(163,39,59,.35)}
 .btn-pink{background:var(--wine);color:#1f2a1f}
 .btn-pink:hover{background:#3d2510}
 .btn-line{border:1px solid rgba(37,19,3,.45);color:var(--ink)}
@@ -158,14 +158,14 @@ b,strong,h1,h2,h3,h4,.title,.family b,.cal-grid .day-on,.seg input:checked+span{
 <style>
 .date-big{font-family:var(--serif);text-align:center;font-size:17px;margin-top:6px}
 .date-big small{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-dim);margin-top:4px}
-.cal{margin:0 auto;max-width:340px;padding:22px 18px}
-.cal-head{text-align:center;font-family:'Special Elite','Courier Prime',monospace;font-size:16px;margin-bottom:14px;color:var(--lime)}
-.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px;text-align:center;font-size:15px;font-family:'Special Elite','Courier Prime','Gowun Dodum',monospace}
+.cal{margin:0 auto;max-width:290px;padding:18px 14px}
+.cal-head{text-align:center;font-family:'Special Elite','Courier Prime',monospace;font-size:15px;margin-bottom:14px;color:var(--lime)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;text-align:center;font-size:13px;font-family:'Special Elite','Courier Prime','Gowun Dodum',monospace}
 .cal-grid .dow{font-size:12px;color:var(--ink-dim);padding-bottom:6px}
 .cal-grid .sun{color:#c9524a}
-.cal-grid span{height:36px;display:grid;place-items:center}
+.cal-grid span{height:31px;display:grid;place-items:center}
 .cal-grid .day-on{position:relative;color:#fff;font-family:'Special Elite','Courier Prime',monospace;font-weight:400}
-.cal-grid .day-on::before{content:"";position:absolute;width:34px;height:34px;transform:translateY(-1px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%236b1d2a'%3E%3Ccircle cx='20.0' cy='9.8' r='8.6'/%3E%3Ccircle cx='29.7' cy='16.8' r='8.6'/%3E%3Ccircle cx='26.0' cy='28.3' r='8.6'/%3E%3Ccircle cx='14.0' cy='28.3' r='8.6'/%3E%3Ccircle cx='10.3' cy='16.8' r='8.6'/%3E%3Ccircle cx='20' cy='20' r='9'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;z-index:-1}
+.cal-grid .day-on::before{content:"";position:absolute;width:29px;height:29px;transform:translateY(-1px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23a3273b'%3E%3Ccircle cx='20.0' cy='9.8' r='8.6'/%3E%3Ccircle cx='29.7' cy='16.8' r='8.6'/%3E%3Ccircle cx='26.0' cy='28.3' r='8.6'/%3E%3Ccircle cx='14.0' cy='28.3' r='8.6'/%3E%3Ccircle cx='10.3' cy='16.8' r='8.6'/%3E%3Ccircle cx='20' cy='20' r='9'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;z-index:-1}
 .cal-grid .day-on{z-index:0}
 .cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:280px;margin:38px auto 0}
 .cd div{text-align:center;padding:4px 0 2px}
@@ -209,7 +209,7 @@ b,strong,h1,h2,h3,h4,.title,.family b,.cal-grid .day-on,.seg input:checked+span{
 <!-- 6. LOCATION -->
 <style>
 .note-paper{position:relative;margin:0 -14px;padding:30% 13% 32%;background:url(images/note-paper.webp) center/100% 100% no-repeat;color:#303030;text-align:center}
-.note-paper .lbl{font-family:'Courier Prime','Nanum Gothic Coding',monospace;font-size:15px;font-weight:700;letter-spacing:.1em;color:#7a2433;margin-bottom:14px}
+.note-paper .lbl{font-family:'Courier Prime','Nanum Gothic Coding',monospace;font-size:15px;font-weight:700;letter-spacing:.1em;color:#b0324a;margin-bottom:14px}
 .note-paper .blk+.blk{margin-top:36px}
 .note-paper .venue{font-size:14px;font-weight:700;line-height:1.5}
 .note-paper .addr{font-size:12px;color:#555;margin-top:4px}
