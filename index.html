@@ -20,7 +20,7 @@
 @font-face{font-family:'GF Typing';font-weight:400;font-display:swap;src:local('GF 타이핑 Regular'),local('GFTyping-Regular'),url(fonts/GFTyping-Regular.woff2) format('woff2'),url(fonts/GFTyping-Regular.otf) format('opentype')}
 @font-face{font-family:'GF Typing';font-weight:700;font-display:swap;src:local('GF 타이핑 Bold'),local('GFTyping-Bold'),url(fonts/GFTyping-Bold.woff2) format('woff2'),url(fonts/GFTyping-Bold.otf) format('opentype')}
 :root{
-  --bg:#f8f5eb; --bg-deep:#eeeae0; --bg-soft:#e8e4d9;
+  --bg:#f8f7f3; --bg-deep:#eeede8; --bg-soft:#e7e6e1;
   --lime:#251303; --lime-dim:rgba(37,19,3,.12);
   --pink:#251303; --wine:#a3273b; --ink:#303030; --ink-dim:rgba(48,48,48,.68);
   --card:#fff; --card-ink:#303030;
@@ -78,10 +78,10 @@ b,strong,h1,h2,h3,h4,.title,.family b,.cal-grid .day-on,.seg input:checked+span{
 <style>
 .hero{position:relative;aspect-ratio:1280/1760;padding:0;overflow:hidden;background:transparent}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
-.hero-text{position:absolute;left:0;right:0;bottom:24px;z-index:2;text-align:center;padding:0 24px}
-.hero-text .names{font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:.1em;white-space:nowrap;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
-.hero-text .names span{color:#fff;font-size:16px;margin:0 28px;vertical-align:middle}
-.hero-text .when{margin-top:8px;font-size:13px;letter-spacing:.12em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.hero-text{position:absolute;left:0;right:0;top:9%;z-index:2;text-align:center;padding:0 24px}
+.hero-text .names{font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:.1em;white-space:nowrap;color:var(--wine)}
+.hero-text .names span{color:var(--wine);font-size:16px;margin:0 28px;vertical-align:middle}
+.hero-text .when{margin-top:10px;font-size:12px;letter-spacing:.12em;color:#555}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 @keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
 </style>
